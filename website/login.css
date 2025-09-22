@@ -1,0 +1,181 @@
+:root {
+            --bg1: #e8f1ff;
+            --bg2: #fff1f7;
+            --bg3: #f0fff4;
+            --card: #ffffffcc;
+            --text: #1a1f2c;
+            --muted: #5b647a;
+            --accent: #6c5ce7;
+            --accent-2: #00c2a8;
+            --warn: #ff8a65;
+            --good: #00c853;
+            --bad: #e53935;
+            --shadow: 0 10px 30px rgba(20,20,43,.08);
+            --radius: 18px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 50%, var(--bg3) 100%);
+        }
+
+        .container {
+            max-width: 350px;
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 25px 35px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            box-shadow: var(--shadow);
+            margin: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .heading {
+            text-align: center;
+            font-weight: 900;
+            font-size: 30px;
+            color: var(--text);
+        }
+
+        .form {
+            margin-top: 20px;
+        }
+
+        .form .input {
+            width: 100%;
+            background: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 15px 20px;
+            border-radius: var(--radius);
+            margin-top: 15px;
+            box-shadow: var(--shadow);
+            color: var(--text);
+        }
+
+        .form .input::-moz-placeholder {
+            color: var(--muted);
+        }
+
+        .form .input::placeholder {
+            color: var(--muted);
+        }
+
+        .form .input:focus {
+            outline: none;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
+        }
+
+        .form .forgot-password {
+            display: block;
+            margin-top: 10px;
+            margin-left: 10px;
+        }
+
+        .form .forgot-password a {
+            font-size: 11px;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .form .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        .form .login-button {
+            display: block;
+            width: 100%;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+            color: white;
+            padding: 15px 20px;
+            margin: 20px auto;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: none;
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .form .login-button:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 35px rgba(20,20,43,.15);
+        }
+
+        .form .login-button:active {
+            transform: scale(0.95);
+        }
+
+        .social-account-container {
+            margin-top: 25px;
+        }
+
+        .social-account-container .title {
+            display: block;
+            text-align: center;
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .social-account-container .social-accounts {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 5px;
+        }
+
+        .social-account-container .social-accounts .social-button {
+            background: linear-gradient(135deg, var(--text) 0%, var(--muted) 100%);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            padding: 8px;
+            border-radius: 50%;
+            width: 45px;
+            aspect-ratio: 1;
+            display: grid;
+            place-content: center;
+            box-shadow: var(--shadow);
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+        }
+
+        .social-account-container .social-accounts .social-button .svg {
+            fill: white;
+            margin: auto;
+        }
+
+        .social-account-container .social-accounts .social-button:hover {
+            transform: scale(1.2);
+        }
+
+        .social-account-container .social-accounts .social-button:active {
+            transform: scale(0.9);
+        }
+
+        .agreement {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .agreement a {
+            text-decoration: none;
+            color: var(--accent);
+            font-size: 9px;
+        }
+
+        .agreement a:hover {
+            text-decoration: underline;
+        }

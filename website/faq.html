@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - VirtuGuide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f7ff;
+            background-image: linear-gradient(135deg, #f5f3ff 0%, #fefcff 100%);
+        }
+        .faq-item-question {
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .faq-item-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+            padding: 0 1.5rem;
+        }
+        .faq-item.active .faq-item-answer {
+            max-height: 20rem; /* Adjust as needed */
+            padding: 1.5rem 1.5rem;
+        }
+        .faq-item.active .icon-plus {
+            transform: rotate(45deg);
+        }
+        .icon-plus {
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Main Container -->
+    <div class="min-h-screen container mx-auto px-4 py-12">
+
+        <div class="w-full max-w-4xl mx-auto">
+            <!-- Header Section -->
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-800">Frequently Asked Questions</h1>
+                <p class="mt-4 text-lg text-gray-600">Find answers to the most common questions about VirtuGuide.</p>
+            </div>
+
+            <!-- FAQ Accordion -->
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                <div id="faq-accordion">
+                    <!-- FAQ Item 1 -->
+                    <div class="faq-item border-b border-gray-200">
+                        <div class="faq-item-question flex justify-between items-center p-6 hover:bg-gray-50">
+                            <h3 class="text-lg font-semibold text-gray-800">What is VirtuGuide?</h3>
+                            <svg class="icon-plus w-6 h-6 text-violet-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+                        </div>
+                        <div class="faq-item-answer bg-gray-50 text-gray-600">
+                            <p>VirtuGuide is your trusted guide in navigating the complex world of career choices. We combine aptitude tests, personalized roadmaps, and expert insights to help students and professionals make informed decisions about their future.</p>
+                        </div>
+                    </div>
+                    <!-- FAQ Item 2 -->
+                    <div class="faq-item border-b border-gray-200">
+                        <div class="faq-item-question flex justify-between items-center p-6 hover:bg-gray-50">
+                            <h3 class="text-lg font-semibold text-gray-800">How do the personalized aptitude tests work?</h3>
+                             <svg class="icon-plus w-6 h-6 text-violet-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+                        </div>
+                        <div class="faq-item-answer bg-gray-50 text-gray-600">
+                           <p>Our aptitude tests are designed to assess your unique skills, interests, and personality traits. Based on your results, we provide you with a detailed report and suggest career paths that align with your natural strengths, helping you find a fulfilling career.</p>
+                        </div>
+                    </div>
+                    <!-- FAQ Item 3 -->
+                    <div class="faq-item border-b border-gray-200">
+                        <div class="faq-item-question flex justify-between items-center p-6 hover:bg-gray-50">
+                            <h3 class="text-lg font-semibold text-gray-800">What are Career Roadmaps?</h3>
+                             <svg class="icon-plus w-6 h-6 text-violet-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+                        </div>
+                        <div class="faq-item-answer bg-gray-50 text-gray-600">
+                           <p>Career Roadmaps are step-by-step plans tailored to your chosen career goal. They outline the necessary skills, education, and experience you'll need, providing a clear path from where you are now to where you want to be. It's like a GPS for your professional journey!</p>
+                        </div>
+                    </div>
+                     <!-- FAQ Item 4 -->
+                    <div class="faq-item">
+                        <div class="faq-item-question flex justify-between items-center p-6 hover:bg-gray-50">
+                            <h3 class="text-lg font-semibold text-gray-800">Who can benefit from VirtuGuide?</h3>
+                             <svg class="icon-plus w-6 h-6 text-violet-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+                        </div>
+                        <div class="faq-item-answer bg-gray-50 text-gray-600">
+                            <p>VirtuGuide is for everyone! Whether you're a high school student choosing a college major, a university graduate entering the workforce, or a professional considering a career change, our tools and resources can provide the clarity and direction you need.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Search Section -->
+            <div class="mt-16 text-center">
+                 <h2 class="text-3xl font-bold text-gray-800 mb-4">Still have questions?</h2>
+                 <p class="text-lg text-gray-600 mb-8">Ask our AI assistant for a quick answer.</p>
+                 <div class="w-full max-w-2xl mx-auto bg-white p-8 rounded-2xl shadow-xl">
+                    <form id="aiSearchForm" class="relative">
+                        <div class="flex items-center space-x-2">
+                            <input type="text" id="searchQuery" name="searchQuery" required class="block w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-500" placeholder="Type your question here...">
+                            <button type="submit" id="searchButton" class="px-6 py-3 border border-transparent rounded-md shadow-sm text-white bg-violet-600 hover:bg-violet-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-violet-500">
+                                Ask AI
+                            </button>
+                        </div>
+                    </form>
+                    <div id="aiStatus" class="text-sm text-gray-500 mt-3 h-5 text-left"></div>
+                    <div id="aiAnswerContainer" class="mt-4 p-4 bg-gray-50 rounded-lg border border-gray-200 min-h-[100px] text-left">
+                        <div id="aiAnswer" class="text-gray-700">
+                             <p class="text-gray-400">Your answer will appear here...</p>
+                        </div>
+                    </div>
+                 </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center mt-16 text-gray-500">
+            <p>&copy; 2025 VirtuGuide. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Accordion script
+        const accordion = document.getElementById('faq-accordion');
+        accordion.addEventListener('click', function(e) {
+            const question = e.target.closest('.faq-item-question');
+            if (question) {
+                const item = question.parentElement;
+                
+                // Close all other items
+                const allItems = accordion.querySelectorAll('.faq-item');
+                allItems.forEach(otherItem => {
+                    if (otherItem !== item && otherItem.classList.contains('active')) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+
+                // Toggle the clicked item
+                item.classList.toggle('active');
+            }
+        });
+
+        // AI Search Script
+        const aiSearchForm = document.getElementById('aiSearchForm');
+        const searchButton = document.getElementById('searchButton');
+        const searchQueryInput = document.getElementById('searchQuery');
+        const aiStatus = document.getElementById('aiStatus');
+        const aiAnswerContainer = document.getElementById('aiAnswer');
+
+        aiSearchForm.addEventListener('submit', async function(event) {
+            event.preventDefault();
+            const query = searchQueryInput.value;
+
+            if (!query) {
+                aiStatus.textContent = "Please enter a question.";
+                return;
+            }
+
+            aiStatus.textContent = "Thinking...";
+            aiAnswerContainer.innerHTML = '<p class="text-gray-400">Generating an answer...</p>';
+            searchButton.disabled = true;
+
+             const systemPrompt = `You are a friendly and helpful customer support agent for VirtuGuide, a career guidance platform. 
+            Your goal is to answer user questions clearly and concisely based on the provided FAQs.
+            When answering, assume the user is a student or professional looking for career advice.
+            Key features of VirtuGuide you can talk about:
+            - Personalized Aptitude Tests: To help users discover their strengths and interests.
+            - Expert Guidance: Access to advice from professionals in various fields.
+            - Career Roadmaps: Step-by-step plans to help users reach their career goals.
+            - Mission: To empower learners with knowledge, resources, and direction.
+            Be positive and encouraging in your tone. If you don't know the answer, say that you can't find the information and suggest contacting support directly.`;
+            
+            const userQuery = query;
+            
+            const apiKey = "AIzaSyDIGRpw2Li_fPsHVvmD6_nIHNNyZsLT780"; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) throw new Error(`API error: ${response.statusText}`);
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    let generatedText = candidate.content.parts[0].text;
+                     generatedText = generatedText.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>'); // Bold
+                    aiAnswerContainer.innerHTML = generatedText.split('\n').map(p => `<p class="mb-2">${p}</p>`).join('');
+                    aiStatus.textContent = "Here's an answer from our AI assistant:";
+                } else {
+                    throw new Error("Could not extract text from API response.");
+                }
+
+            } catch (error) {
+                console.error("Gemini API call failed:", error);
+                aiAnswerContainer.innerHTML = "<p class='text-red-500'>Sorry, I couldn't find an answer to that. Please try rephrasing or contact support.</p>";
+                aiStatus.textContent = "An error occurred.";
+            } finally {
+                searchButton.disabled = false;
+            }
+        });
+    </script>
+
+</body>
+</html>

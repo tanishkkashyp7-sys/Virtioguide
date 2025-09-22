@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VirtuGuide — Student Career Guidance</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+:root {
+      --bg1: #e8f1ff;
+      --bg2: #fff1f7;
+      --bg3: #f0fff4;
+      --card: #ffffffcc;
+      --text: #1a1f2c;
+      --muted: #5b647a;
+      --accent: #6c5ce7;
+      --accent-2: #00c2a8;
+      --warn: #ff8a65;
+      --good: #00c853;
+      --bad: #e53935;
+      --shadow: 0 10px 30px rgba(20, 20, 43, .08);
+      --radius: 18px;
+    }
+
+    ::before,
+    *::after {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg1), var(--bg2) 40%, var(--bg3));
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit
+    }
+
+
+    .blob {
+      position: fixed;
+      filter: blur(60px);
+      opacity: .45;
+      z-index: -1;
+      animation: float 18s ease-in-out infinite;
+    }
+
+    .blob.one {
+      width: 380px;
+      height: 380px;
+      background: #a0b9ff;
+      top: -60px;
+      right: -40px;
+      animation-delay: 0s
+    }
+
+    .blob.two {
+      width: 420px;
+      height: 420px;
+      background: #ffd1e8;
+      bottom: -100px;
+      left: -80px;
+      animation-delay: 3s
+    }
+
+    .blob.three {
+      width: 340px;
+      height: 340px;
+      background: #bfffe5;
+      top: 40%;
+      left: 60%;
+      animation-delay: 6s
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0) translateX(0)
+      }
+
+      50% {
+        transform: translateY(-30px) translateX(20px)
+      }
+    }
+
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(90deg, #ffffffb5, #ffffff80);
+      border-bottom: 1px solid #ffffff70;
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .brand {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-weight: 800;
+      letter-spacing: .2px
+    }
+
+    .brand .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      color: #fff;
+    }
+
+    .nav a {
+      padding: 10px 12px;
+      margin: 0 2px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--muted)
+    }
+
+    .nav a:hover {
+      background: #ffffff;
+      color: var(--text);
+      box-shadow: var(--shadow)
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .brand .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .brand-name {
+      font-size: 1.2rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav a {
+      padding: 10px 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      transition: all 0.25s ease;
+    }
+
+    .nav a:hover {
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .user-profile .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .username {
+      font-weight: 600;
+      color: #0c0b0b !important;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropbtn {
+      background: none;
+      border: none;
+      font-size: 0.9rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 120%;
+      background: #fff;
+      min-width: 150px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      z-index: 10;
+      flex-direction: column;
+    }
+
+    .dropdown-content a {
+      padding: 10px 14px;
+      text-decoration: none;
+      color: var(--text);
+      display: block;
+      border-radius: 10px;
+      transition: background 0.2s ease;
+    }
+
+    .dropdown-content a:hover {
+      background: var(--bg1);
+    }
+
+    .dropdown.show .dropdown-content {
+      display: flex;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 18px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 26px;
+      align-items: center;
+      padding: 30px 0 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #ffffff90;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow)
+    }
+
+    .hero .card {
+      padding: 24px
+    }
+
+    .headline {
+      font-size: clamp(28px, 6vw, 44px);
+      line-height: 1.05;
+      margin: 8px 0 10px
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: clamp(14px, 2.4vw, 18px)
+    }
+
+    .badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px
+    }
+
+    .badge {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #f1f1f4;
+      font-size: 12px
+    }
+
+    .illus {
+      position: relative;
+      height: 320px;
+      overflow: hidden;
+    }
+
+    .orbit {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center
+    }
+
+    .planet {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff, #dfe7ff 40%, #b5c2ff);
+      box-shadow: 0 20px 40px rgba(108, 92, 231, .25);
+      animation: wobble 6s ease-in-out infinite;
+    }
+
+    @keyframes wobble {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0)
+      }
+
+      50% {
+        transform: translateY(-10px) rotate(1deg)
+      }
+    }
+
+    .sat {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 60% 40%, #fff, #b8ffe6 50%, #8df7de);
+      left: 14%;
+      top: 14%;
+      animation: float 12s ease-in-out infinite;
+    }
+
+    .star {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #fff7;
+      animation: twinkle 2.4s infinite alternate;
+    }
+
+    .star:nth-child(1) {
+      left: 20%;
+      top: 16%
+    }
+
+    .star:nth-child(2) {
+      right: 18%;
+      top: 10%;
+      animation-delay: .6s
+    }
+
+    .star:nth-child(3) {
+      right: 10%;
+      bottom: 12%;
+      animation-delay: 1.2s
+    }
+
+    @keyframes twinkle {
+      0% {
+        opacity: .4;
+        transform: scale(.9)
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1.05)
+      }
+    }
+
+    section {
+      margin-top: 40px
+    }
+
+    h2 {
+      font-size: clamp(22px, 4.5vw, 32px);
+      margin: 0 0 12px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px
+    }
+
+    #aptitude-games .wrap {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px
+    }
+
+    #aptitude-games .panel {
+      padding: 20px
+    }
+
+    .bars {
+      display: grid;
+      gap: 10px
+    }
+
+    .bar {
+      background: #fff;
+      border: 1px solid #edf;
+      border-radius: 12px;
+      overflow: hidden
+    }
+
+    .bar .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px
+    }
+
+    .bar .row span {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .bar meter {
+      width: 100%;
+      height: 14px
+    }
+
+    meter::-webkit-meter-optimum-value {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2))
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px
+    }
+
+    .btn {
+      border: 0;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff
+    }
+
+    .btn.submit {
+      background: #111;
+      color: #fff;
+    }
+
+    .btn.ghost {
+      background: #fff;
+      border: 1px solid #e8e9f1
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px
+    }
+
+    .form-grid .wide {
+      grid-column: 1 / -1
+    }
+
+    label.input {
+      display: grid;
+      gap: 5px;
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .input input,
+    .input select,
+    .input textarea {
+      padding: 11px 11px;
+      border-radius: 12px;
+      border: 1px solid #e7e9f4;
+      background: #fff;
+      font: inherit;
+      width: 100%;
+    }
+
+    #roadmap {
+      margin-top: 10px;
+      padding: 16px;
+      border: 1px solid #eef0f6;
+      border-radius: 12px;
+      background: #fcfdff;
+      color: var(--muted);
+      white-space: pre-wrap;
+    }
+
+    #roadmap h4 {
+      margin-top: 0;
+      color: var(--text);
+    }
+
+    #roadmap strong {
+      color: var(--text);
+    }
+
+    #roadmap p {
+      margin-bottom: 16px;
+    }
+
+    #roadmap ul {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+
+    #roadmap li {
+      margin-bottom: 8px;
+    }
+
+    .status-message {
+      font-size: 13px;
+      margin-top: 12px;
+      min-height: 20px;
+      color: var(--muted);
+    }
+
+    #roadmap-status {
+      font-size: 13px;
+      margin-top: 12px;
+      min-height: 20px;
+      color: var(--muted);
+    }
+
+    .roadmap-step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid #eef0f6;
+      margin: 10px 0
+    }
+
+    .dot {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 6px 16px rgba(108, 92, 231, .25)
+    }
+
+    .college-card {
+      grid-column: span 4;
+      background: #fff;
+      border: 1px solid #eef0f6;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .college-card h5 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .college-card .loc {
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .college-card .tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      background: var(--bg1);
+      border-radius: 6px;
+      display: inline-block;
+      margin: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 31, 44, 0.5);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .modal-content h2 {
+      margin-top: 0;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .auth-form input {
+      width: 100%;
+    }
+
+    .form-toggle {
+      font-size: 13px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .form-toggle a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+
+    @media (max-width: 920px) {
+      .hero {
+        grid-template-columns: 1fr
+      }
+
+      #aptitude-games .wrap {
+        grid-template-columns: 1fr
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr
+      }
+
+      .college-card {
+        grid-column: span 6;
+      }
+
+    }
+
+    @media (max-width: 600px) {
+      .college-card {
+        grid-column: span 12;
+      }
+    }
+
+    .footer {
+      background: var(--bg1);
+      color: var(--text);
+      padding: 40px 20px 20px;
+      border-top: 4px solid var(--accent);
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+    }
+
+    .footer-brand .logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #fff;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .footer h2 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+      color: var(--accent);
+      margin-top: 0;
+    }
+
+    .footer p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-top: 0;
+    }
+
+    .footer-links h3,
+    .footer-newsletter h3 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .footer-links a {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 6px 0;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .footer-newsletter form {
+      display: flex;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .footer-newsletter input {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      font-family: inherit;
+    }
+
+    .footer-newsletter button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .footer-newsletter button:hover {
+      opacity: 0.9;
+    }
+
+    .social-icons {
+      margin-top: 16px;
+      display: flex;
+      gap: 16px;
+    }
+
+    .social-icons a {
+      color: var(--muted);
+      transition: color 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: var(--accent);
+    }
+
+    .social-icons svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .footer-bottom {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid #dde2e8;
+      padding-top: 16px;
+    }
+
+    /* ADDED: CSS for the new games */
+    .game-container {
+      padding: 16px;
+      border: 1px solid #eef0f6;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      background: #fcfdff;
+    }
+
+    .game-container h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+
+    .game-instructions {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 0;
+      margin-bottom: 12px;
+      min-height: 40px;
+      /* To prevent layout shift */
+    }
+
+    .game-area {
+      margin: 16px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 80px;
+    }
+
+    /* Pattern Game Specific Styles */
+    #pattern-game-area {
+      display: grid;
+      grid-template-columns: 100px 100px;
+      grid-template-rows: 100px 100px;
+      gap: 10px;
+    }
+
+    .game-pad {
+      width: 100px;
+      height: 100px;
+      border-radius: 12px;
+      cursor: pointer;
+      background-color: #e8f1ff;
+      border: 2px solid #d0e0ff;
+      transition: background-color 0.1s;
+    }
+
+    .game-pad.active {
+      background-color: var(--accent);
+      transform: scale(1.05);
+      box-shadow: 0 0 20px var(--accent-2);
+    }
+
+    /* Math and Word Game Styles */
+    .problem-display {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-right: 15px;
+    }
+
+    #math-game-area,
+    #word-game-area {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #math-answer,
+    #word-answer {
+      padding: 11px 11px;
+      border-radius: 12px;
+      border: 1px solid #e7e9f4;
+      background: #fff;
+      font: inherit;
+      width: 200px;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    .game-status {
+      font-weight: 500;
+      color: var(--muted);
+      text-align: center;
+      min-height: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="blob one"></div>
+  <div class="blob two"></div>
+  <div class="blob three"></div>
+
+  <header class="card">
+    <nav class="nav">
+      <div class="brand">
+        <div class="logo">V</div>
+        <span class="brand-name">VirtuGuide</span>
+      </div>
+      <div class="nav-links">
+        <a href="#quiz">Aptitude Test</a>
+        <a href="#feedback">Roadmap</a>
+        <a href="#colleges">Colleges</a>
+      </div>
+
+      <div id="auth-container">
+        <button class="btn ghost" id="login-trigger">Login / Signup</button>
+        <div class="user-profile hidden" id="user-profile-display">
+          <img src="https://i.pravatar.cc/36" alt="User Avatar" class="avatar">
+          <span class="username" id="username-span">User</span>
+          <div class="dropdown" id="user-dropdown">
+            <button class="dropbtn">▼</button>
+            <div class="dropdown-content">
+              <a href="#profile">Profile</a>
+              <a href="#" id="logout-btn">Logout</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <div class="card">
+        <h1 class="headline">Find your path. Crush your goals. <span
+            style="background:linear-gradient(90deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent">Build
+            your future.</span></h1>
+        <p class="sub">Take an adaptive aptitude test to map your strengths, chat with our built-in bot for college &
+          career info, and get a personalized roadmap based on your interests.</p>
+        <div class="badges">
+          <div class="badge">⚡ No sign-up</div>
+          <div class="badge">🧠 Smart quiz analytics</div>
+          <div class="badge">🤖 College & career chatbot</div>
+          <div class="badge">🗺 Actionable roadmap</div>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="#quiz">Start Aptitude Test</a>
+          <button class="btn ghost" type="button" id="openBot">Ask the Chatbot</button>
+        </div>
+      </div>
+      <div class="illus card">
+        <div class="orbit">
+          <div class="planet"></div>
+          <div class="sat"></div>
+          <div class="star"></div>
+          <div class="star"></div>
+          <div class="star"></div>
+        </div>
+      </div>
+    </section>
+
+      <section id="aptitude-games">
+      <h2>🎮 Aptitude Games</h2>
+      <p class="sub">Test your skills with these quick, interactive games. Your performance in each will update your
+        <b>Skill Snapshot</b>.</p>
+      <div class="wrap">
+        <div class="panel card" id="game-selection-panel">
+          <div class="game-container" id="logical-game-container">
+            <h3>🧠 Logical: Pattern Memory</h3>
+            <p class="game-instructions">A sequence of squares will flash. Repeat the sequence by clicking the squares
+              in the same order.</p>
+            <div id="pattern-game-area" class="game-area">
+              <div class="game-pad" data-pad="1"></div>
+              <div class="game-pad" data-pad="2"></div>
+              <div class="game-pad" data-pad="3"></div>
+              <div class="game-pad" data-pad="4"></div>
+            </div>
+            <div class="game-status" id="pattern-status">Level: 1</div>
+            <div class="actions">
+              <button class="btn primary" id="startPatternGame">Start Logical Game</button>
+            </div>
+          </div>
+
+          <div class="game-container" id="quantitative-game-container">
+            <h3>🧮 Quantitative: Quick Math</h3>
+            <p class="game-instructions">Solve as many math problems as you can in 60 seconds. Hit Enter to submit your
+              answer.</p>
+            <div id="math-game-area" class="game-area">
+              <div id="math-problem" class="problem-display">12 + 5 = ?</div>
+              <input type="number" id="math-answer" placeholder="Your answer..." />
+            </div>
+            <div class="game-status">Time: <span id="math-timer">60</span>s | Score: <span id="math-score">0</span>
+            </div>
+            <div class="actions">
+              <button class="btn primary" id="startMathGame">Start Quantitative Game</button>
+            </div>
+          </div>
+
+          <div class="game-container" id="verbal-game-container">
+            <h3>📝 Verbal: Word Scramble</h3>
+            <p class="game-instructions">Unscramble the letters to form a valid word in 60 seconds. Hit Enter to submit.
+            </p>
+            <div id="word-game-area" class="game-area">
+              <div id="scrambled-word" class="problem-display">elolh</div>
+              <input type="text" id="word-answer" placeholder="Your answer..." />
+            </div>
+            <div class="game-status">Time: <span id="word-timer">60</span>s | Score: <span id="word-score">0</span>
+            </div>
+            <div class="actions">
+              <button class="btn primary" id="startWordGame">Start Verbal Game</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel card" id="skill-snapshot-panel">
+          <h3 style="margin:0 0 10px">📊 Your Skill Snapshot</h3>
+          <div class="bars">
+            <div class="bar">
+              <div class="row"><strong>Quantitative</strong><span id="quantLabel">0%</span></div><meter id="quantBar"
+                min="0" max="100" value="0"></meter>
+            </div>
+            <div class="bar">
+              <div class="row"><strong>Logical</strong><span id="logicLabel">0%</span></div><meter id="logicBar" min="0"
+                max="100" value="0"></meter>
+            </div>
+            <div class="bar">
+              <div class="row"><strong>Verbal</strong><span id="verbalLabel">0%</span></div><meter id="verbalBar"
+                min="0" max="100" value="0"></meter>
+            </div>
+          </div>
+          <div id="insights" class="small" style="margin-top:10px; color:var(--muted)">
+            <p>Complete the games to see your personalized skill analysis and career suggestions here.</p>
+          </div>
+          <div class="actions">
+            <button class="btn ghost" id="resetGames">Reset All Games</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chat-te">
+      <h2>🤖 Ask Our CareerBot</h2>
+      <p class="sub">Have a question about a specific college, exam, or career path? Ask our AI assistant below.</p>
+      <iframe src="https://www.chatbase.co/chatbot-iframe/SlsKxbsotMGnccAEQjbqo" width="100%"
+        style="height: 100%; min-height: 700px; border-radius: 12px; box-shadow: var(--shadow);"
+        frameborder="0"></iframe>
+    </section>
+
+    <section id="feedback">
+      <h2>🗺 Get Your Career Roadmap</h2>
+      <p class="sub">Tell us your preferences. We’ll generate a personalized, step‑by‑step plan with resources and
+        milestones.</p>
+      <div class="card" style="padding:18px">
+        <div class="form-grid">
+          <label class="input">
+            Desired Field / Stream
+            <select id="field">
+              <option value="Engineering">Engineering</option>
+              <option value="Medicine">Medicine</option>
+              <option value="Business">Business & Management</option>
+              <option value="Design">Design / UI-UX</option>
+              <option value="Data">Data Science / AI / ML</option>
+              <option value="Law">Law</option>
+              <option value="Arts">Arts & Humanities</option>
+              <option value="Commerce">Commerce & Finance</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label class="input">
+            Current Education Level
+            <select id="level">
+              <option value="Class 10">Class 10</option>
+              <option value="Class 11">Class 11</option>
+              <option value="Class 12">Class 12</option>
+              <option value="UG">Undergraduate</option>
+              <option value="PG">Postgraduate</option>
+            </select>
+          </label>
+          <label class="input">
+            Preferred Location (City / State)
+            <input id="location" placeholder="e.g., Mumbai, Maharashtra" />
+          </label>
+          <label class="input">
+            Study Preference
+            <select id="mode">
+              <option value="Full-time">Full-time</option>
+              <option value="Part-time">Part-time</option>
+              <option value="Online">Online / Hybrid</option>
+            </select>
+          </label>
+          <label class="input wide">
+            Interests (comma separated)
+            <input id="interests" placeholder="e.g., coding, robotics, maths competitions" />
+          </label>
+          <label class="input wide">
+            Anything specific you want? (optional)
+            <textarea id="notes" rows="2" placeholder="Scholarships, budget, exams to avoid, etc."></textarea>
+          </label>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="genRoadmap">✨ Generate AI Roadmap</button>
+          <button class="btn ghost" id="copyRoadmap">Copy</button>
+          <button class="btn ghost" id="downloadRoadmap">Download</button>
+        </div>
+        <div id="roadmap-status"></div>
+        <div id="roadmap">Click 'Generate AI Roadmap' to see your personalized plan here.</div>
+      </div>
+    </section>
+
+    <section id="colleges">
+      <h2>🏫 Explore Colleges </h2>
+      <div class="card" style="padding:18px; margin-bottom: 24px;">
+        <div class="form-grid">
+          <label class="input">
+            Stream / Course
+            <input id="cStream" placeholder="e.g., CSE, MBBS, Law" />
+          </label>
+          <label class="input">
+            City
+            <input id="cCity" placeholder="e.g., Pune, Delhi" />
+          </label>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="findCollegesBtn">✨ Find Colleges with AI</button>
+          <button class="btn ghost" id="resetCollege">Reset</button>
+          <button class="btn ghost" id="downloadCollegeList">Download List</button>
+        </div>
+        <div id="college-status" class="status-message"></div>
+      </div>
+      <div id="collegeList" class="grid">
+        <p style="grid-column: 1 / -1; text-align: center; color: var(--muted);">Enter a course and city above and let
+          our AI find the best colleges for you!</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="logo">V</div>
+        <h2>VirtuGuide</h2>
+        <p>Guiding you towards the right career path with confidence.</p>
+      </div>
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <a href="#">Home</a>
+        <a href="#quiz">Aptitude Test</a>
+        <a href="#feedback">Roadmap</a>
+        <a href="#colleges">Colleges</a>
+        <a href="about.html">About Us</a>
+      </div>
+      <div class="footer-links">
+        <h3>Resources</h3>
+        <a href="blog.html">Career Blog</a>
+        <a href="faq.html">FAQs</a>
+      </div>
+      <div class="footer-links">
+        <h3>Support</h3>
+        <a href="contact.html">Contact Us</a>
+        <a href="help.html">Help Center</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+      </div>
+      <div class="footer-newsletter" id="newsletter-container">
+        <h3>Stay Updated</h3>
+        <p>Get the latest career insights straight to your inbox.</p>
+        <form id="newsletter-form">
+          <input type="email" placeholder="Enter your email" required>
+          <button type="submit">Subscribe</button>
+        </form>
+        <div class="social-icons">
+          <a href="#" aria-label="LinkedIn">
+            <svg role="img" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z" />
+            </svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg role="img" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.314.935 20.644.523 19.86.218 19.095-.083 18.225-.285 16.947-.344 15.667-.399 15.26-.413 12-.413h0zm0 2.163c3.204 0 3.584.012 4.85.07 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.055 1.17-.249 1.805-.413 2.227-.217.562-.477.96-.896 1.382-.42.419-.819.679-1.381.896-.422.164-1.057.36-2.227.413-1.266.057-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.055-1.805-.249-2.227-.413-.562-.217-.96-.477-1.382-.896-.419-.42-.679-.819-.896-1.381-.164-.422-.36-1.057-.413-2.227-.057-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.055-1.17.249-1.805.413-2.227.217-.562.477.96.896-1.382.42-.419.819-.679 1.381-.896.422-.164 1.057-.36 2.227-.413 1.266-.057 1.646-.07 4.85-.07zM12 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z" />
+            </svg>
+          </a>
+          <a href="#" aria-label="X formerly Twitter">
+            <svg role="img" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.931ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+            </svg>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <svg role="img" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M22.675 0h-21.35C.59 0 0 .59 0 1.325v21.35C0 23.41.59 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.735 0 1.325-.59 1.325-1.325V1.325C24 .59 23.41 0 22.675 0z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 VirtuGuide. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close-btn">&times;</button>
+      <h2 id="modal-title">Login</h2>
+      <form class="auth-form" id="auth-form">
+        <div id="username-field" class="input hidden">
+          <input type="text" id="auth-username" placeholder="Username" autocomplete="username">
+        </div>
+        <div class="input">
+          <input type="email" id="auth-email" placeholder="Email" required autocomplete="email">
+        </div>
+        <div class="input">
+          <input type="password" id="auth-password" placeholder="Password" required autocomplete="current-password">
+        </div>
+        <button class="btn primary" type="submit" id="auth-submit-btn">Login</button>
+      </form>
+      <p class="form-toggle" id="login-view-toggle">
+        Don't have an account? <a id="toggle-to-signup">Sign Up</a>
+      </p>
+      <p class="form-toggle hidden" id="signup-view-toggle">
+        Already have an account? <a id="toggle-to-login">Login</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      const DOMElements = {
+        dropdown: document.querySelector(".dropdown"),
+        qArea: document.getElementById('qArea'),
+        qIndex: document.getElementById('qIndex'),
+        qTotal: document.getElementById('qTotal'),
+        progress: document.getElementById('progress'),
+        timeEl: document.getElementById('time'),
+        prevBtn: document.getElementById('prevBtn'),
+        nextBtn: document.getElementById('nextBtn'),
+        submitBtn: document.getElementById('submitBtn'),
+        resetQuizBtn: document.getElementById('resetQuiz'),
+        skillSnapshotPanel: document.getElementById('skill-snapshot-panel'),
+        insights: document.getElementById('insights'),
+        quantBar: document.getElementById('quantBar'),
+        quantLabel: document.getElementById('quantLabel'),
+        logicBar: document.getElementById('logicBar'),
+        logicLabel: document.getElementById('logicLabel'),
+        verbalBar: document.getElementById('verbalBar'),
+        verbalLabel: document.getElementById('verbalLabel'),
+        openBotBtn: document.getElementById('openBot'),
+        roadmap: {
+          field: document.getElementById('field'),
+          level: document.getElementById('level'),
+          location: document.getElementById('location'),
+          mode: document.getElementById('mode'),
+          interests: document.getElementById('interests'),
+          notes: document.getElementById('notes'),
+          genRoadmapBtn: document.getElementById('genRoadmap'),
+          copyRoadmapBtn: document.getElementById('copyRoadmap'),
+          downloadRoadmapBtn: document.getElementById('downloadRoadmap'),
+          outputArea: document.getElementById('roadmap'),
+          status: document.getElementById('roadmap-status'),
+        },
+        colleges: {
+          streamInput: document.getElementById('cStream'),
+          cityInput: document.getElementById('cCity'),
+          findBtn: document.getElementById('findCollegesBtn'),
+          resetBtn: document.getElementById('resetCollege'),
+          listOutput: document.getElementById('collegeList'),
+          downloadBtn: document.getElementById('downloadCollegeList'),
+          status: document.getElementById('college-status'),
+        },
+        auth: {
+          container: document.getElementById('auth-container'),
+          loginTrigger: document.getElementById('login-trigger'),
+          userProfileDisplay: document.getElementById('user-profile-display'),
+          usernameSpan: document.getElementById('username-span'),
+          logoutBtn: document.getElementById('logout-btn'),
+          userDropdown: document.getElementById('user-dropdown'),
+          modalOverlay: document.getElementById('auth-modal'),
+          modalCloseBtn: document.getElementById('modal-close-btn'),
+          modalTitle: document.getElementById('modal-title'),
+          authForm: document.getElementById('auth-form'),
+          usernameField: document.getElementById('username-field'),
+          usernameInput: document.getElementById('auth-username'),
+          emailInput: document.getElementById('auth-email'),
+          passwordInput: document.getElementById('auth-password'),
+          submitBtn: document.getElementById('auth-submit-btn'),
+          loginViewToggle: document.getElementById('login-view-toggle'),
+          signupViewToggle: document.getElementById('signup-view-toggle'),
+          toggleToSignup: document.getElementById('toggle-to-signup'),
+          toggleToLogin: document.getElementById('toggle-to-login'),
+        },
+        newsletter: {
+          container: document.getElementById('newsletter-container'),
+          form: document.getElementById('newsletter-form')
+        }
+      };
+
+      const questions = [
+        { cat: 'Quantitative', q: 'Find the missing number: 3, 6, 12, 24, ?', opts: ['36', '48', '50', '60'], a: 1 },
+        { cat: 'Quantitative', q: 'If TRAIN = UQBJO, then PLANE = ?', opts: ['QMBOD', 'QMBOF', 'OMBOD', 'QNBOE'], a: 1 },
+        { cat: 'Quantitative', q: 'If x% of 200 is 50, x = ?', opts: ['20', '25', '30', '40'], a: 1 },
+        { cat: 'Quantitative', q: 'A cube has all its faces painted. If cut into 64 smaller cubes, how many will have exactly 2 faces painted?', opts: ['12', '24', '36', '48'], a: 1 },
+        { cat: 'Logical', q: 'If 15 men can build a wall in 20 days, how many days will 10 men take?', opts: ['25', '30', '20', '15'], a: 1 },
+        { cat: 'Logical', q: 'If the average of 6 numbers is 25, and one number is 31, what is the average of the remaining 5?', opts: ['23.8', '24', '24.2', '25'], a: 2 },
+        { cat: 'Logical', q: 'Which is a valid conclusion? All cats are animals. Tom is a cat.', opts: ['Tom is an animal', 'Animals are Tom', 'Tom is not an animal', 'None'], a: 0 },
+        { cat: 'Logical', q: 'Mirror of EAST is', opts: ['TSAE', 'SAET', 'TSAW', 'TAES'], a: 0 },
+        { cat: 'Verbal', q: 'Choose the correct spelling', opts: ['Accomodate', 'Acommodate', 'Accommodate', 'Acomodete'], a: 2 },
+        { cat: 'Verbal', q: 'Synonym of "Concise"', opts: ['Verbose', 'Terse', 'Lengthy', 'Ambiguous'], a: 1 },
+        { cat: 'Verbal', q: 'Fill in the blank: She is good ___ math.', opts: ['at', 'in', 'on', 'for'], a: 0 },
+        { cat: 'Verbal', q: 'Antonym of "Flexible"', opts: ['Rigid', 'Supple', 'Pliable', 'Elastic'], a: 0 },
+      ];
+
+      let foundColleges = [];
+      let authState = { loggedIn: false, username: null };
+
+      const quizState = {
+        currentIndex: 0,
+        picks: new Array(questions.length).fill(null),
+        timer: 10 * 60,
+        timerInterval: null,
+        completed: false
+      };
+
+      function startQuiz() {
+        quizState.currentIndex = 0;
+        quizState.picks.fill(null);
+        quizState.timer = 10 * 60;
+        quizState.completed = false;
+        if (quizState.timerInterval) clearInterval(quizState.timerInterval);
+        quizState.timerInterval = setInterval(tick, 1000);
+        updateUI();
+        resetResultsUI();
+        DOMElements.nextBtn.disabled = false;
+        DOMElements.submitBtn.disabled = false;
+        DOMElements.prevBtn.disabled = true;
+      }
+
+      function finishQuiz() {
+        clearInterval(quizState.timerInterval);
+        quizState.timerInterval = null;
+        quizState.completed = true;
+        const results = calculateResults();
+        displayResults(results);
+        splashEffect();
+        const report = { picks: quizState.picks, results, when: new Date().toISOString() };
+        localStorage.setItem('career_quiz_report', JSON.stringify(report));
+        DOMElements.nextBtn.disabled = true;
+        DOMElements.submitBtn.disabled = true;
+        DOMElements.prevBtn.disabled = true;
+      }
+
+      function tick() {
+        if (quizState.timer <= 0) {
+          finishQuiz();
+          return;
+        }
+        quizState.timer--;
+        updateTimerDisplay();
+      }
+
+      function calculateResults() {
+        const categories = { Quantitative: { got: 0, total: 0 }, Logical: { got: 0, total: 0 }, Verbal: { got: 0, total: 0 } };
+        questions.forEach((q, i) => {
+          categories[q.cat].total++;
+          if (quizState.picks[i] === q.a) {
+            categories[q.cat].got++;
+          }
+        });
+        const getPercentage = (key) => categories[key].total ? (categories[key].got / categories[key].total) : 0;
+        return {
+          Quantitative: getPercentage('Quantitative'),
+          Logical: getPercentage('Logical'),
+          Verbal: getPercentage('Verbal')
+        };
+      }
+
+      function updateAuthUI() {
+        if (authState.loggedIn) {
+          DOMElements.auth.loginTrigger.classList.add('hidden');
+          DOMElements.auth.userProfileDisplay.classList.remove('hidden');
+          DOMElements.auth.usernameSpan.textContent = authState.username;
+        } else {
+          DOMElements.auth.loginTrigger.classList.remove('hidden');
+          DOMElements.auth.userProfileDisplay.classList.add('hidden');
+        }
+      }
+
+      function openModal(isLoginView = true) {
+        const { auth } = DOMElements;
+        auth.modalOverlay.style.display = 'flex';
+
+        if (isLoginView) {
+          auth.modalTitle.textContent = 'Login';
+          auth.usernameField.classList.add('hidden');
+          auth.submitBtn.textContent = 'Login';
+          auth.loginViewToggle.classList.remove('hidden');
+          auth.signupViewToggle.classList.add('hidden');
+        } else {
+          auth.modalTitle.textContent = 'Sign Up';
+          auth.usernameField.classList.remove('hidden');
+          auth.submitBtn.textContent = 'Sign Up';
+          auth.loginViewToggle.classList.add('hidden');
+          auth.signupViewToggle.classList.remove('hidden');
+        }
+      }
+
+      function closeModal() {
+        DOMElements.auth.modalOverlay.style.display = 'none';
+      }
+
+      function handleAuthSubmit(event) {
+        event.preventDefault();
+        const { auth } = DOMElements;
+        const isLoginView = auth.modalTitle.textContent === 'Login';
+        const email = auth.emailInput.value;
+        const password = auth.passwordInput.value;
+
+        if (!email || !password) {
+          alert('Please fill in both email and password.');
+          return;
+        }
+
+        if (isLoginView) {
+          const storedUsername = localStorage.getItem('virtuguide_username');
+          authState.loggedIn = true;
+          authState.username = storedUsername || email.split('@')[0];
+        } else {
+          const username = auth.usernameInput.value;
+          if (!username) {
+            alert('Please provide a username.');
+            return;
+          }
+          localStorage.setItem('virtuguide_username', username);
+          authState.loggedIn = true;
+          authState.username = username;
+        }
+
+        localStorage.setItem('virtuguide_auth', JSON.stringify(authState));
+        updateAuthUI();
+        closeModal();
+      }
+
+      function logout() {
+        authState = { loggedIn: false, username: null };
+        localStorage.removeItem('virtuguide_auth');
+        localStorage.removeItem('virtuguide_username');
+        updateAuthUI();
+      }
+
+      function updateUI() {
+        renderQuestion();
+        updateNavigation();
+        updateProgress();
+      }
+
+      function renderQuestion() {
+        const item = questions[quizState.currentIndex];
+        const optionsHTML = item.opts.map((option, i) => `
+              <label>
+                  <input type="radio" name="option" value="${i}" ${quizState.picks[quizState.currentIndex] === i ? 'checked' : ''}/>
+                  <span>${option}</span>
+              </label>
+          `).join('');
+        DOMElements.qArea.innerHTML = `
+              <div class="question">
+                  <div class="pill">Category: ${item.cat}</div>
+                  <h4>${item.q}</h4>
+                  <div class="options">${optionsHTML}</div>
+              </div>`;
+      }
+
+      function updateNavigation() {
+        const isFirstQuestion = quizState.currentIndex === 0;
+        const isLastQuestion = quizState.currentIndex === questions.length - 1;
+        DOMElements.prevBtn.disabled = isFirstQuestion;
+        DOMElements.nextBtn.style.display = isLastQuestion ? 'none' : 'inline-block';
+        DOMElements.submitBtn.style.display = isLastQuestion ? 'inline-block' : 'none';
+      }
+
+      function updateProgress() {
+        const progressPercentage = ((quizState.currentIndex + 1) / questions.length) * 100;
+        DOMElements.progress.style.width = `${progressPercentage}%`;
+        DOMElements.qIndex.textContent = quizState.currentIndex + 1;
+        DOMElements.qTotal.textContent = questions.length;
+      }
+
+      function updateTimerDisplay() {
+        const minutes = Math.floor(quizState.timer / 60).toString().padStart(2, '0');
+        const seconds = (quizState.timer % 60).toString().padStart(2, '0');
+        DOMElements.timeEl.textContent = `${minutes}:${seconds}`;
+        if (DOMElements.timeEl.closest('.pill')) {
+          DOMElements.timeEl.closest('.pill').style.background = quizState.timer <= 60 ? '#fff7f0' : '';
+        }
+      }
+
+      function displayResults(results) {
+        const Q = Math.round(results.Quantitative * 100);
+        const L = Math.round(results.Logical * 100);
+        const V = Math.round(results.Verbal * 100);
+        DOMElements.quantBar.value = Q; DOMElements.quantLabel.textContent = `${Q}%`;
+        DOMElements.logicBar.value = L; DOMElements.logicLabel.textContent = `${L}%`;
+        DOMElements.verbalBar.value = V; DOMElements.verbalLabel.textContent = `${V}%`;
+        const sortedAreas = [['Quantitative', results.Quantitative], ['Logical', results.Logical], ['Verbal', results.Verbal]].sort((a, b) => b[1] - a[1]);
+        const best = sortedAreas[0][0];
+        const worst = sortedAreas[2][0];
+        DOMElements.insights.innerHTML = `
+              <b>Insights:</b> Your strongest area is <b>${best}</b> and an improvement area is <b>${worst}</b>.
+              ${getTipsFor(worst)}
+          `;
+      }
+
+      function resetResultsUI() {
+        const originalInsights = `
+           <p><strong>Logical Reasoning (Q1–Q4):</strong> A strong score suits roles in Engineering, AI/ML, Programming, and Problem-Solving.</p>
+           <p><strong>Quantitative Aptitude (Q5–Q8):</strong> High scores are great for careers in Finance, Data Analytics, Economics, Business, and Engineering.</p>
+           <p><strong>Verbal Ability (Q9–Q12):</strong> Excelling here is ideal for Law, Journalism, Consulting, Management, and Teaching.</p>
+          `;
+        DOMElements.insights.innerHTML = originalInsights;
+        ['quant', 'logic', 'verbal'].forEach(k => {
+          DOMElements[k + 'Bar'].value = 0;
+          DOMElements[k + 'Label'].textContent = '0%';
+        });
+        updateTimerDisplay();
+      }
+
+      function getTipsFor(area) {
+        const tips = {
+          Quantitative: 'Practice speed arithmetic and take 15-min daily drills.',
+          Logical: 'Work on pattern recognition. Solve 3–5 puzzles daily.',
+          Verbal: 'Read editorials and summarize them. Learn 10 new words/day.'
+        };
+        return `<div style="margin-top:6px">💡 ${tips[area]}</div>`;
+      }
+
+      function splashEffect() {
+        for (let i = 0; i < 30; i++) {
+          const star = document.createElement('span');
+          star.textContent = '✦';
+          star.style.cssText = `position:fixed; left:${Math.random() * 100}vw; top:${40 + Math.random() * 10}vh; font-size:${12 + Math.random() * 16}px; transform:translateY(0); opacity:1; transition: transform 1.4s ease-out, opacity 1.4s; z-index: 100; pointer-events: none;`;
+          document.body.appendChild(star);
+          requestAnimationFrame(() => {
+            star.style.transform = `translateY(-120px) rotate(${Math.random() * 180}deg)`;
+            star.style.opacity = 0;
+            setTimeout(() => star.remove(), 1500);
+          });
+        }
+      }
+
+      async function generateAiRoadmap() {
+        const { roadmap } = DOMElements;
+        const userInputs = {
+          field: roadmap.field.value,
+          level: roadmap.level.value,
+          location: roadmap.location.value || "Anywhere in India",
+          mode: roadmap.mode.value,
+          interests: roadmap.interests.value || "Not specified",
+          notes: roadmap.notes.value || "None"
+        };
+
+        roadmap.status.textContent = '🧠 Generating your personalized roadmap...';
+        roadmap.outputArea.innerHTML = '';
+
+        const prompt = `
+            Act as an expert career counselor in India. A student has provided the following details:
+            - Desired Field: ${userInputs.field}
+            - Current Education Level: ${userInputs.level}
+            - Preferred Location: ${userInputs.location}
+            - Study Preference: ${userInputs.mode}
+            - Key Interests: ${userInputs.interests}
+            - Additional Notes: ${userInputs.notes}
+
+            Based on this, create a personalized, step-by-step career roadmap for them. The roadmap should be encouraging, clear, and actionable. Structure the response in Markdown format with the following sections:
+
+            ### Your Personalized Roadmap: ${userInputs.field}
+            A brief, encouraging introductory paragraph.
+
+            ### 1. Foundational Steps
+            List 2-3 immediate, concrete steps based on their education level.
+
+            ### 2. Skill Development
+            Suggest 3-4 specific skills to develop, linking them to their stated interests. Mention online platforms or types of local workshops.
+
+            ### 3. Key Examinations & Admissions
+            List the most important entrance exams for their chosen field in India. Mention 1-2 top colleges in their preferred location if specified.
+
+            ### 4. Your Next 12 Months: A Timeline
+            Provide a simple bulleted list of milestones for the next year.
+
+            Keep the tone professional yet supportive.
+        `;
+
+        try {
+          const apiKey = "AIzaSyAjfWbXvdDSuvu6DIjiuzlsEG7X70qh9tE";
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+          const payload = {
+            contents: [{ parts: [{ text: prompt }] }]
+          };
+
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error(`API error: ${response.status} ${response.statusText}`);
+          }
+
+          const result = await response.json();
+          const candidate = result.candidates?.[0];
+
+          if (candidate && candidate.content?.parts?.[0]?.text) {
+            const generatedText = candidate.content.parts[0].text;
+            roadmap.outputArea.innerHTML = simpleMarkdownToHtml(generatedText);
+            roadmap.status.textContent = '✅ Your AI Roadmap is ready!';
+            roadmap.status.style.color = 'var(--good)';
+          } else {
+            throw new Error("Received an empty or invalid response from the API.");
+          }
+        } catch (error) {
+          console.error("Gemini API call failed:", error);
+          roadmap.outputArea.innerHTML = "Sorry, we couldn't generate your roadmap at this time. Please check your connection and try again.";
+          roadmap.status.textContent = '❌ Oops! Something went wrong.';
+          roadmap.status.style.color = 'var(--bad)';
+        }
+      }
+
+      function simpleMarkdownToHtml(markdown) {
+        return markdown
+          .replace(/### (.*)/g, '<h4>$1</h4>')
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/^\* (.*)/gm, '<ul><li>$1</li></ul>')
+          .replace(/<\/ul>\s*<ul>/g, '');
+      }
+
+      function copyRoadmapText() {
+        const { roadmap } = DOMElements;
+        const textToCopy = roadmap.outputArea.innerText;
+        if (textToCopy && textToCopy !== "Click 'Generate AI Roadmap' to see your personalized plan here.") {
+          navigator.clipboard.writeText(textToCopy).then(() => {
+            const originalText = roadmap.copyRoadmapBtn.textContent;
+            roadmap.copyRoadmapBtn.textContent = 'Copied!';
+            setTimeout(() => {
+              roadmap.copyRoadmapBtn.textContent = originalText;
+            }, 2000);
+          }).catch(err => console.error('Failed to copy: ', err));
+        }
+      }
+
+      function downloadRoadmapPDF() {
+        const { roadmap } = DOMElements;
+        const roadmapContent = roadmap.outputArea;
+
+        if (roadmapContent.innerText && roadmapContent.innerText !== "Click 'Generate AI Roadmap' to see your personalized plan here.") {
+          const originalBackgroundColor = roadmapContent.style.backgroundColor;
+          roadmapContent.style.backgroundColor = '#FFFFFF';
+
+          html2canvas(roadmapContent).then(canvas => {
+            roadmapContent.style.backgroundColor = originalBackgroundColor;
+
+            const imgData = canvas.toDataURL('image/png');
+            const { jsPDF } = window.jspdf;
+
+            const pdfWidth = 210;
+            const imgWidth = canvas.width;
+            const imgHeight = canvas.height;
+            const aspectRatio = imgHeight / imgWidth;
+            const pdfHeight = pdfWidth * aspectRatio;
+
+            const pdf = new jsPDF('p', 'mm', 'a4');
+            pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+            pdf.save('My_Career_Roadmap.pdf');
+          });
+        } else {
+          alert("Please generate a roadmap first before downloading.");
+        }
+      }
+
+      async function findCollegesWithAi() {
+        const { colleges } = DOMElements;
+        const streamQuery = colleges.streamInput.value.trim();
+        const cityQuery = colleges.cityInput.value.trim();
+
+        if (!streamQuery) {
+          colleges.status.textContent = 'Please enter a stream or course to search.';
+          colleges.status.style.color = 'var(--warn)';
+          return;
+        }
+
+        colleges.status.textContent = '🧠 Our AI is searching for the best colleges...';
+        colleges.status.style.color = 'var(--muted)';
+        colleges.listOutput.innerHTML = '';
+
+        const prompt = `
+            Act as an expert career counselor in India. Based on the following criteria, suggest 5-8 well-regarded colleges:
+            - Stream/Course: "${streamQuery}"
+            - City/Region: "${cityQuery || 'any major city in India'}"
+
+            Provide the response ONLY as a valid JSON array of objects. Each object must have these exact keys: "name" (string), "city" (string), "stream" (array of relevant string tags), "fees" (string, e.g., "2.5L"), and "exam" (string, e.g., "JEE Advanced").
+            Do not include any text, explanation or markdown formatting before or after the JSON array.
+            If no relevant colleges are found, return an empty array: [].
+          `;
+
+        try {
+          const apiKey = "AIzaSyAjfWbXvdDSuvu6DIjiuzlsEG7X70qh9tE";
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+          const payload = {
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: "application/json" }
+          };
+
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error(`API error: ${response.status} ${response.statusText}`);
+          }
+
+          const result = await response.json();
+          const candidate = result.candidates?.[0];
+          let jsonText = candidate?.content?.parts?.[0]?.text;
+
+          if (jsonText) {
+            const jsonMatch = jsonText.match(/(\[[\s\S]*\])/);
+            const extractedJson = jsonMatch ? jsonMatch[0] : jsonText;
+
+            const collegeList = JSON.parse(extractedJson);
+            foundColleges = collegeList;
+            displayColleges(foundColleges);
+            colleges.status.textContent = `✅ AI has found ${foundColleges.length} colleges for you!`;
+            colleges.status.style.color = 'var(--good)';
+          } else {
+            throw new Error("Received an empty or invalid response from the API.");
+          }
+        } catch (error) {
+          console.error("Gemini API call for colleges failed:", error);
+          colleges.listOutput.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--muted);">Sorry, we couldn't find colleges at this time. Please try a different search.</p>`;
+          colleges.status.textContent = '❌ Oops! Something went wrong.';
+          colleges.status.style.color = 'var(--bad)';
+        }
+      }
+
+      function displayColleges(collegeList) {
+        const { listOutput } = DOMElements.colleges;
+        if (!listOutput) return;
+        if (!collegeList || collegeList.length === 0) {
+          listOutput.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--muted);">No colleges found matching your criteria. Try a broader search!</p>`;
+          return;
+        }
+
+        listOutput.innerHTML = collegeList.map(college => `
+                      <div class="college-card">
+                          <h5>${college.name || 'N/A'}</h5>
+                          <div class="loc">${college.city || 'N/A'}</div>
+                          <div>${(college.stream || []).map(s => `<span class="tag">${s}</span>`).join(' ')}</div>
+                          <div><strong>Fees:</strong> ~₹${college.fees || 'N/A'}/yr</div>
+                          <div><strong>Exam:</strong> ${college.exam || 'N/A'}</div>
+                      </div>
+                  `).join('');
+      }
+
+      function resetCollegeFilter() {
+        const { colleges } = DOMElements;
+        colleges.streamInput.value = '';
+        colleges.cityInput.value = '';
+        foundColleges = [];
+        colleges.listOutput.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--muted);">Enter a course and city above and let our AI find the best colleges for you!</p>`;
+        colleges.status.textContent = '';
+      }
+
+      function downloadCollegeListPDF() {
+        const { colleges } = DOMElements;
+        const collegeListContent = colleges.listOutput;
+
+        if (foundColleges.length > 0) {
+          const originalBackgroundColor = document.body.style.backgroundColor;
+          collegeListContent.style.backgroundColor = '#FFFFFF';
+
+          html2canvas(collegeListContent, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: '#ffffff'
+          }).then(canvas => {
+            collegeListContent.style.backgroundColor = '';
+
+            const imgData = canvas.toDataURL('image/png');
+            const { jsPDF } = window.jspdf;
+
+            const pdf = new jsPDF('p', 'mm', 'a4');
+            const pdfWidth = 210;
+            const imgWidth = canvas.width;
+            const imgHeight = canvas.height;
+            const aspectRatio = imgHeight / imgWidth;
+            const pdfHeight = pdfWidth * aspectRatio;
+
+            pdf.addImage(imgData, 'PNG', 10, 10, pdfWidth - 20, pdfHeight - 20);
+            pdf.save('My_AI_College_List.pdf');
+          }).catch(err => {
+            console.error("Error generating PDF:", err);
+            alert("Could not generate PDF. Please try again.");
+            collegeListContent.style.backgroundColor = '';
+          });
+
+        } else {
+          alert("Please find a list of colleges with the AI search first before downloading.");
+        }
+      }
+
+      DOMElements.nextBtn.addEventListener('click', () => {
+        if (quizState.currentIndex < questions.length - 1) {
+          quizState.currentIndex++;
+          updateUI();
+        }
+      });
+
+      DOMElements.prevBtn.addEventListener('click', () => {
+        if (quizState.currentIndex > 0) {
+          quizState.currentIndex--;
+          updateUI();
+        }
+      });
+
+      DOMElements.qArea.addEventListener('change', (e) => {
+        if (e.target.name === 'option') {
+          quizState.picks[quizState.currentIndex] = Number(e.target.value);
+        }
+      });
+
+      DOMElements.submitBtn.addEventListener('click', finishQuiz);
+      DOMElements.resetQuizBtn.addEventListener('click', startQuiz);
+
+
+      if (DOMElements.auth.userDropdown) {
+        const button = DOMElements.auth.userDropdown.querySelector(".dropbtn");
+        if (button) {
+          button.addEventListener("click", (e) => {
+            e.stopPropagation();
+            DOMElements.auth.userDropdown.classList.toggle("show");
+          });
+        }
+      }
+      document.addEventListener("click", () => {
+        if (DOMElements.auth.userDropdown) {
+          DOMElements.auth.userDropdown.classList.remove("show");
+        }
+      });
+
+      DOMElements.openBotBtn?.addEventListener('click', () => {
+        const chatSection = document.querySelector('.chat-te');
+        if (chatSection) {
+          chatSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      if (DOMElements.roadmap.genRoadmapBtn) {
+        DOMElements.roadmap.genRoadmapBtn.addEventListener('click', generateAiRoadmap);
+        DOMElements.roadmap.copyRoadmapBtn.addEventListener('click', copyRoadmapText);
+        DOMElements.roadmap.downloadRoadmapBtn.addEventListener('click', downloadRoadmapPDF);
+      }
+
+      if (DOMElements.colleges.findBtn) {
+        DOMElements.colleges.findBtn.addEventListener('click', findCollegesWithAi);
+        DOMElements.colleges.resetBtn.addEventListener('click', resetCollegeFilter);
+        DOMElements.colleges.downloadBtn.addEventListener('click', downloadCollegeListPDF);
+      }
+
+      if (DOMElements.auth.loginTrigger) {
+        DOMElements.auth.loginTrigger.addEventListener('click', () => openModal(true));
+        DOMElements.auth.modalCloseBtn.addEventListener('click', closeModal);
+        DOMElements.auth.modalOverlay.addEventListener('click', (e) => {
+          if (e.target === DOMElements.auth.modalOverlay) {
+            closeModal();
+          }
+        });
+        DOMElements.auth.toggleToSignup.addEventListener('click', () => openModal(false));
+        DOMElements.auth.toggleToLogin.addEventListener('click', () => openModal(true));
+        DOMElements.auth.authForm.addEventListener('submit', handleAuthSubmit);
+        DOMElements.auth.logoutBtn.addEventListener('click', logout);
+      }
+
+      if (DOMElements.newsletter.form) {
+        DOMElements.newsletter.form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const emailInput = DOMElements.newsletter.form.querySelector('input[type="email"]');
+          if (emailInput.value && emailInput.checkValidity()) {
+            DOMElements.newsletter.container.innerHTML = `
+                      <h3>Thank You!</h3>
+                      <p>You've successfully subscribed to our newsletter.</p>
+                  `;
+          }
+        });
+      }
+
+      const essentialElements = [DOMElements.qArea, DOMElements.nextBtn, DOMElements.prevBtn, DOMElements.submitBtn];
+      if (essentialElements.every(el => el)) {
+        const savedAuth = JSON.parse(localStorage.getItem('virtuguide_auth'));
+        if (savedAuth && savedAuth.loggedIn) {
+          authState = savedAuth;
+        }
+        updateAuthUI();
+        startQuiz();
+      } else {
+        console.error("Initialization failed: One or more essential HTML elements are missing.");
+        document.body.innerHTML = `<div style="text-align: center; padding: 50px; font-family: sans-serif;">
+              <h1>Error</h1>
+              <p>Could not load the page. A required HTML element is missing.</p>
+          </div>`;
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Blog - VirtuGuide</title>
+  <style>
+    /* Reset & box-sizing */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg1:#e8f1ff;
+      --bg2:#fff1f7;
+      --card:#ffffffcc;
+      --text:#1a1f2c;
+      --muted:#5b647a;
+      --accent:#6c5ce7;
+      --accent-2:#00c2a8;
+      --shadow: 0 10px 30px rgba(20,20,43,.08);
+      --radius: 18px;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg1);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 60px 0 40px;
+      text-align: center;
+      background: var(--bg2);
+      border-radius: var(--radius);
+      margin: 20px 0;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+    }
+
+    /* Blog Section */
+    .blog-section {
+      padding: 40px 0;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .blog-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    }
+
+    .blog-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .blog-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .blog-card-content {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .blog-card-content h3 {
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+
+    .blog-card-content p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+    }
+
+    .blog-card-content a {
+      text-decoration: none;
+      align-self: flex-start;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-weight: 500;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .blog-card-content a:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    /* Responsive */
+    @media(max-width: 600px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .blog-card img {
+        height: 150px;
+      }
+    }
+
+    .right {
+      font-family: 'Times New Roman', Times, serif;
+      justify-content: center;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Career Insights & Tips</h1>
+      <p>Explore articles, guides, and expert advice to help you navigate your career journey.</p>
+    </div>
+  </section>
+
+  <!-- Blog Section -->
+  <section class="blog-section">
+    <div class="container">
+      <div class="blog-grid">
+        <!-- Blog Card 1 -->
+        <div class="blog-card">
+          <img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&h=350" alt="Career Planning">
+          <div class="blog-card-content">
+            <h3>How to Plan Your Career Path Effectively</h3>
+            <p>Learn how to map your career path, set goals, and take actionable steps toward your dream job.</p>
+            <a href="#">Read More</a>
+          </div>
+        </div>
+
+        <!-- Blog Card 2 -->
+        <div class="blog-card">
+          <img src="https://images.pexels.com/photos/3184293/pexels-photo-3184293.jpeg?auto=compress&cs=tinysrgb&h=350" alt="Resume Tips">
+          <div class="blog-card-content">
+            <h3>Resume Tips for Students & Professionals</h3>
+            <p>Boost your chances of landing interviews with these resume writing tips and examples.</p>
+            <a href="#">Read More</a>
+          </div>
+        </div>
+
+        <!-- Blog Card 3 -->
+        <div class="blog-card">
+          <img src="https://images.pexels.com/photos/3184466/pexels-photo-3184466.jpeg?auto=compress&cs=tinysrgb&h=350" alt="Interview Guide">
+          <div class="blog-card-content">
+            <h3>Mastering the Job Interview</h3>
+            <p>From preparation to follow-up, learn how to ace interviews and impress recruiters.</p>
+            <a href="#">Read More</a>
+          </div>
+        </div>
+
+        <!-- Blog Card 4 -->
+        <div class="blog-card">
+          <img src="https://images.pexels.com/photos/3184656/pexels-photo-3184656.jpeg?auto=compress&cs=tinysrgb&h=350" alt="Skill Development">
+          <div class="blog-card-content">
+            <h3>Essential Skills for Career Growth</h3>
+            <p>Identify the most in-demand skills and learn how to develop them to advance your career.</p>
+            <a href="#">Read More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+     <p class="right">© 2025 VirtuGuide. All rights reserved.</p>
+  </footer>
+</body>
+</html>
